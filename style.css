@@ -1,0 +1,92 @@
+:root{
+    --primary:#277b96;
+    --grey:#f7f7f7;
+    --white:#fff;
+
+    --xs:4px;
+    --s:8px;
+    --m:16px;
+    --l:24px;
+}
+.u-textCenter{
+    text-align:center;
+}
+.navContainer{
+    padding:var(--s) var(--m);
+    background-color:var(--primary);
+}
+body {
+    /* 1. 基础背景设置 */
+    background-image: url('f19b511d3edf4da2f3dfaea87db4119b.jpg'); /* 建议用你的本地图片路径 */
+    background-repeat: no-repeat;
+    background-position: center center;
+    /* 【关键修复】让背景图铺满整个屏幕，而不是按原图大小显示 */
+    background-size: cover;
+    /* 【关键修复】强制背景固定，防止滚动时图片乱跑 */
+    background-attachment: fixed;
+    /* 移除默认的边距 */
+    margin: 0;
+}
+    body::before {
+        content: '';
+        position: fixed; /* 固定在屏幕上 */
+        top: 0;
+        left: 0;
+        /* 【关键修复】强制宽高为视口大小，而不是图片大小 */
+        width: 100vw; /* vw = 视口宽度 */
+        height: 100vh; /* vh = 视口高度 */
+        /* 半透明白色，让文字更清晰 */
+        background-color: rgba(255, 255, 255, 0.6);
+        /* 放在内容下方，但在背景图上方 */
+        z-index: -1;
+        /* 增加一点模糊效果（可选，会让背景图更柔和） */
+        backdrop-filter: blur(3px);
+    }
+.navTitle{
+    color:var(--white);
+    font-size:20px;
+    margin:0;
+    font-weight:normal;
+}
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.subContainer{
+    flex-basis:0;
+    flex-grow:1;
+}
+.book-item {
+    display: inline-block;
+    background: #f3ede8;
+    color: #8b6f5c;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 4px 6px;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.book-item {
+    display: inline-block;
+    background: #f3ede8;
+    color: #8b6f5c;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 4px 6px;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+    .book-item:hover {
+        background: #8b6f5c;
+        color: white;
+        transform: translateY(-2px);
+    }
